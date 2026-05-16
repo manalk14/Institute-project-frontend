@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Enquiries Management</title>
+    <link rel="stylesheet" href="../css/bootsrap.css">
+    <link rel="stylesheet" href="../css/bootsrap.icons.css">
+    <link rel="stylesheet" href="../css/bootsrtap.min.css">
+    <link rel="stylesheet" href="../css/header.css">  <!-- Header CSS -->
+    <link rel="stylesheet" href="../css/enquiry.css">
+
+</head>
+<body>
+    <!-- Header will be loaded here using the same pattern as add-batch.html -->
+    <div id="nav-container"></div>
+
+    <div class="main-card">
+        <!-- Simple Header -->
+        <div class="page-header">
+            <h1>Student Enquiries</h1>
+            <p>View and manage all student enquiries</p>
+        </div>
+        
+        <!-- Table Card -->
+        <div class="table-card">
+            <div class="table-header">
+                <h5>
+                    <i class="bi bi-envelope-paper"></i>
+                    All Enquiries
+                </h5>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search enquiries...">
+                    <button id="searchBtn"><i class="bi bi-search"></i></button>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>First Name</th>
+                            <th>Last Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Program</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Content will be inserted here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-footer">
+                <div class="stats">
+                    <span><i class="bi bi-people"></i> Total: <span id="totalCount">0</span></span>
+                    <span><i class="bi bi-grid-3x3"></i> Programs: <span id="courseCount">0</span></span>
+                </div>
+                <span><i class="bi bi-clock"></i> Last updated: <span id="lastUpdated">Not updated</span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Details Modal -->
+    <div class="modal" id="viewModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5>
+                    <i class="bi bi-eye"></i>
+                    Enquiry Details
+                </h5>
+                <button class="close-btn" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="detail-row">
+                    <div class="detail-label">First Name</div>
+                    <div class="detail-value" id="viewFirstName">-</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Last Name</div>
+                    <div class="detail-value" id="viewLastName">-</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Email</div>
+                    <div class="detail-value" id="viewEmail">-</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Phone</div>
+                    <div class="detail-value" id="viewPhone">-</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Program</div>
+                    <div class="detail-value" id="viewCourse">-</div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button onclick="closeModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="../js/bootstrap.bundle.min.js"></script>
+    <script src="../js/header.js"></script>  <!-- This will populate the nav-container -->
+    <script src="../js/enquiry.js"></script>
+</body>
+</html>

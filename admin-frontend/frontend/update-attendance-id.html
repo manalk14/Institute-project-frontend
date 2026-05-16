@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Attendance Records</title>
+
+    <link rel="stylesheet" href="../css/bootsrap.css">
+    <link rel="stylesheet" href="../css/bootsrap.icons.css">
+    <link rel="stylesheet" href="../css/bootsrtap.min.css">
+    <link rel="stylesheet" href="../css/add-batch.css">
+</head>
+
+<body>
+    <div id="nav-container"></div>
+
+        <div class="container mt-5">
+            <div id="alertMessage" class="alert d-none mt-3"></div>
+        <!-- Page Header -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div class="text-white">
+                <h1>Update Attendance Records</h1>
+                <p class="small-note mb-0">Modify and manage attendance details for enrolled students</p>
+            </div>
+        </div>
+
+        <div id="alertPlaceholder"></div>
+
+        <!-- Form Card -->
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">
+                    Attendance Information
+                </h5>
+            </div>
+
+            <div class="card-body">
+
+                <form id="attendanceForm" novalidate>
+                    <div class="row g-3">
+
+                        <!-- Student Selection -->
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Select Student *</label>
+                            <select id="studentSelect" class="form-select" required>
+                                <option value="">-- Choose a Student --</option>
+                            </select>
+                            <div id="studentError" class="text-danger small mt-1"></div>
+                            <!-- <div class="invalid-feedback d-block mt-1">
+                                Please select a student
+                            </div> -->
+                        </div>
+
+                        <!-- Attendance ID -->
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Attendance ID *</label>
+                            <input type="number" id="attendanceId" class="form-control" placeholder="Enter Attendance ID" required min="1">
+                            <div id="attendanceError" class="text-danger small mt-1"></div>
+                            <small class="text-muted mt-1 d-block">Enter the attendance ID number for this student</small>
+                            <!-- <div class="invalid-feedback d-block mt-1">
+                                Please enter a valid attendance ID
+                            </div> -->
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mt-1">
+
+                        <!-- Admission Number -->
+                        <!-- <div class="col-md-6">
+                            <label class="form-label fw-semibold">Admission Number</label>
+                            <input type="text" id="admissionNumber" class="form-control" readonly style="background-color: #f5f5f5;">
+                        </div> -->
+
+                        <!-- Current Attendance ID -->
+                        <!-- <div class="col-md-6">
+                            <label class="form-label fw-semibold">Current Attendance ID</label>
+                            <input type="text" id="currentAttendanceId" class="form-control" readonly style="background-color: #f5f5f5;">
+                        </div> -->
+                    </div>
+
+                    <div class="d-flex justify-content-start gap-3 mt-4">
+                        <button type="submit" id="submitBtn" class="btn btn-primary">
+                            <span id="submitBtnText">Update Attendance</span>
+                            <div id="formLoader" class="spinner-border spinner-border-sm ms-2 d-none" role="status"></div>
+                        </button>
+
+                        <!-- <button type="reset" class="btn btn-outline-secondary">
+                            Clear
+                        </button> -->
+                    </div>
+
+                </form>
+            </div>
+
+            <div class="card-footer bg-white border-top">
+                <small class="text-muted">
+                    Select a student to auto-fill their details. Update the attendance ID and save changes.
+                </small>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="../js/update-attendance-id.js"></script>
+    <script src="../js/header.js"></script>
+
+</body>
+
+</html>

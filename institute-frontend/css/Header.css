@@ -1,0 +1,38 @@
+/* Transparent at top */
+.navbar-transparent {
+  background: transparent;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* When scrolled */
+.navbar-scrolled {
+  background: rgba(27, 29, 37, 0.95); /* your --primary */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Keep text visible */
+.navbar-scrolled .nav-link,
+.navbar-scrolled .navbar-brand {
+  color: #fff !important;
+}
+
+
+/* Submenu wrapper */
+.dropdown-submenu {
+    position: relative;
+}
+
+/* Submenu hidden by default */
+.dropdown-submenu .dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 100%;
+    margin-top: 0;
+    margin-left: .1rem;
+}
+
+/* Show submenu on hover */
+.dropdown-submenu:hover > .dropdown-menu {
+    display: block;
+}

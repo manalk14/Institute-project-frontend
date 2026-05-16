@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="../css/bootsrap.css">
+    <link rel="stylesheet" href="../css/bootsrap.icons.css">
+    <link rel="stylesheet" href="../css/bootsrtap.min.css">
+    <link rel="stylesheet" href="../css/mcq-result.css">
+
+    <style>
+        select.form-select {
+            background-color: white !important;
+            color: black !important;
+            /* z-index: 9999 !important; */
+            position: relative;
+        }
+    </style>
+</head>
+
+<body>
+<div id="nav-container"></div>
+
+<main class="container-fluid main-container mt-5">
+    <div class="container-lg">
+
+        <!-- Add Offline Marks -->
+        <div class="dashboard-section bg-white p-3 p-md-4 shadow-sm rounded-3">
+            <h4 class="section-title mb-4">Add Offline Exam Marks</h4>
+
+            <form id="add-marks-form" class="row g-3">
+
+                <div class="col-md-4">
+                    <label class="form-label">Student</label>
+                    <select class="form-select" id="student-select" required></select>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Exam Type</label>
+                    <select class="form-select" id="exam-type-select" required></select>
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label">Marks</label>
+                    <input type="number" class="form-control" id="marks-input" required>
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label">Total</label>
+                    <input type="number" class="form-control" id="total-input" required>
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label">Grade</label>
+                    <select class="form-select" id="grade-select">
+                        <option value="">Auto</option>
+                        <option value="A+">A+</option>
+                        <option value="A">A</option>
+                        <option value="B">B</option>
+                        <option value="C">C</option>
+                        <option value="D">D</option>
+                        <option value="E">E</option>
+                        <option value="F">F</option>
+                    </select>
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label">Passed?</label>
+                    <select class="form-select" id="pass-select">
+                        <option value="">Auto</option>
+                        <option value="true">Pass</option>
+                        <option value="false">Fail</option>
+                    </select>
+                </div>
+
+                <div class="col-md-8">
+                    <label class="form-label">Remarks</label>
+                    <input type="text" class="form-control" id="remarks-input">
+                </div>
+
+                <div class="col-12 mt-3">
+                    <button class="btn btn-primary w-100">Add Marks</button>
+                </div>
+
+            </form>
+        </div>
+
+
+        <!-- Table Section -->
+        <div class="dashboard-section bg-white p-3 p-md-4 shadow-sm rounded-3 mt-5">
+            <h4 class="section-title mb-4">Offline Exam Marks</h4>
+
+            <input type="text" id="search-input" class="form-control mb-3" placeholder="Search student">
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover">
+                    <thead class="table-light">
+                    <tr>
+                        <th>Name</th>
+                        <th>Course</th>
+                        <th>Batch</th>
+                        <th>Score</th>
+                        <th>Percentage</th>
+                        <th>Grade</th>
+                        <th>Pass</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+                    <tbody id="result-table-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+
+<!-- EDIT MODAL -->
+<div class="modal fade" id="editModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Edit Marks</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <input type="hidden" id="edit-id">
+
+                <div class="mb-3">
+                    <label class="form-label">Marks</label>
+                    <input type="number" id="edit-marks" class="form-control">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Total</label>
+                    <input type="number" id="edit-total" class="form-control">
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="save-edit-btn">Save</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="../js/bootstrap.bundle.min.js"></script>
+<script type="module" src="../js/offline-exam-marks.js"></script>
+<script src="../js/header.js"></script>
+</body>
+</html>

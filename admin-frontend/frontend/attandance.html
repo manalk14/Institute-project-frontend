@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Management System</title>
+    <link rel="stylesheet" href="../css/bootsrap.css">
+    <link rel="stylesheet" href="../css/bootsrap.icons.css">
+    <link rel="stylesheet" href="../css/bootsrtap.min.css">
+    <link rel="stylesheet" href="../css/attandance.css">
+    <link rel="stylesheet" href="../css/boostrap-datepicker.min.css">
+
+</head>
+
+<body>
+    <div id="nav-container"></div>
+
+    <div class="container my-4">
+        <header>
+            <h1 class="h2 mb-4 text-white">Attendance History</h1>
+        </header>
+
+        <div class="card">
+            <div class="card-body">
+                <!-- Search Form -->
+                <form class="row g-3 mb-4" id="searchForm" aria-label="Search attendance records">
+                    <div class="col-md-2">
+                        <label for="course" class="form-label">
+                            <i class="bi bi-book me-1"></i> Course
+                        </label>
+                        <select id="course" class="form-select" aria-label="Select course"
+                            aria-describedby="courseHelp">
+                            <option value="">Select Course</option>
+                        </select>
+                        <div id="courseHelp" class="form-text visually-hidden">Choose a course to filter students</div>
+                    </div>
+
+                    <div class="col-md-2">
+                        <label for="batch" class="form-label">
+                            <i class="bi bi-collection me-1"></i> Batch
+                        </label>
+                        <select id="batch" class="form-select" aria-label="Select batch" aria-describedby="batchHelp">
+                            <option value="">Select Batch</option>
+                        </select>
+                        <div id="batchHelp" class="form-text visually-hidden">Choose a batch to filter students</div>
+                    </div>
+
+                    <div class="col-md-2">
+                        <label for="studentName" class="form-label">
+                            <i class="bi bi-person me-1"></i> Student Name
+                        </label>
+                        <input type="text" id="studentName" class="form-control" placeholder="Type student name"
+                            aria-label="Search by student name" aria-describedby="nameHelp">
+                        <div id="nameHelp" class="form-text visually-hidden">Enter student name to search</div>
+                    </div>
+
+                    <div class="col-md-2">
+                        <label for="attendanceDate" class="form-label">
+                            <i class="bi bi-calendar me-1"></i> Date
+                        </label>
+                        <input type="text" id="attendanceDate" class="form-control" placeholder="DD/MM/YYYY"
+                            autocomplete="off">
+                    </div>
+
+                    <div class="col-md-2 d-flex align-items-end">
+                        <button type="submit" id="searchBtn" class="btn btn-primary w-100"
+                            aria-label="Search attendance records">
+                            <i class="bi bi-search me-1"></i> Search
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Page Info -->
+                <div class="alert alert-info mb-4" id="pageInfo" role="alert" aria-live="polite">
+                    Select search criteria to view attendance history.
+                </div>
+
+                <!-- Attendance Table -->
+                <div class="table-responsive">
+                    <table class="table table-bordered align-middle" id="studentTable"
+                        aria-describedby="tableDescription">
+                        <caption id="tableDescription" class="visually-hidden">
+                            Attendance history table showing detailed attendance records with timestamps
+                        </caption>
+                        <thead class="table-light">
+                            <tr>
+                                <th scope="col" class="text-center">#</th>
+                                <th scope="col">Student Name</th>
+                                <th scope="col" class="text-center">Course</th>
+                                <th scope="col" class="text-center">Register No</th>
+                                <th scope="col" class="text-center">Batch</th>
+                                <th scope="col" class="text-center">Date</th>
+                                <th scope="col" class="text-center">Time</th>
+                                <th scope="col" class="text-center">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <!-- Records will be loaded here -->
+                        </tbody>
+                    </table>
+
+                    <!-- Empty State -->
+                    <div id="emptyState" class="text-center py-5" style="display: none;" aria-live="polite"
+                        aria-atomic="true">
+                        <div class="mb-3">
+                            <i class="bi bi-inbox display-1 text-muted"></i>
+                        </div>
+                        <h3 class="h5">No Attendance Records Found</h3>
+                        <p class="text-muted">Please adjust your search criteria and try again.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="../js/jquery.min.js"></script>
+    <script src="../js/bootstrap.bundle.min.js"></script>
+    <script src="../js/datepicker.min.js"></script>
+    <script type="module" src="../js/attandance.js"></script>
+    <script src="../js/header.js"></script>
+</body>
+
+</html>

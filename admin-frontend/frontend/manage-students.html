@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <link rel="stylesheet" href="../css/bootsrap.css">
+  <link rel="stylesheet" href="../css/bootsrap.icons.css">
+  <link rel="stylesheet" href="../css/bootsrtap.min.css">
+  <link rel="stylesheet" href="../css/manage-student.css">
+  <link rel="stylesheet" href="../css/boostrap-datepicker.min.css">
+</head>
+
+<body>
+  <div id="nav-container"></div>
+  <div class="container-fluid">
+
+    <div class="container my-4">
+      <h2 class="mb-4 text-white">Students List</h2>
+      <div class="card p-3 shadow-sm">
+
+        <!-- Search Form -->
+        <form class="row g-3 mb-3" id="searchForm">
+          <div class="col-md-6">
+            <label for="studentName" class="form-label">Student Name</label>
+            <input type="text" id="studentName" class="form-control" placeholder="Type student name to search" />
+          </div>
+          <div class="col-md-4">
+            <label for="studentEmail" class="form-label">Student Email</label>
+            <input type="text" id="studentEmail" class="form-control" placeholder="Type student Email to search" />
+          </div>
+          <div class="col-md-4 d-flex align-items-end">
+            <div class="form-actions w-100">
+              <button class="btn btn-primary" type="submit" id="searchBtn">
+                <i class="bi bi-search"></i> Search
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Page Info -->
+        <div class="page-info" id="pageInfo"></div>
+
+        <!-- Table -->
+        <div class="table-responsive">
+          <!-- Export / Print Buttons -->
+          <div class="d-flex justify-content-end mb-3 no-print" id="exportPrintButtons">
+            <button class="btn btn-success me-2" id="excelBtn" style="height: 35px;">
+              <i class="bi bi-file-earmark-excel"></i> Excel
+            </button>
+            <button class="btn btn-secondary" id="printBtn" style="height: 35px;">
+              <i class="bi bi-printer"></i> Print
+            </button>
+          </div>
+          <table class="table table-bordered align-middle" id="studentTable">
+            <thead class="table-light">
+              <tr>
+                <th>Sl No</th>
+                <th style="text-align:left;">Name</th>
+                <th style="text-align:left;">Email</th>
+                <th style="text-align:center;">Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="courseTableBody"></tbody>
+          </table>
+        </div>
+
+        <!-- Pagination Container -->
+        <div class="pagination-container" id="paginationContainer"></div>
+      </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer"></div>
+
+    <!-- ================================
+         VIEW STUDENT MODAL
+         ================================ -->
+    <div class="modal fade" id="studentModal" tabindex="-1">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Student Details</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <p><strong>Admission No:</strong> <span id="modalAdmission"></span></p>
+            <p><strong>Name:</strong> <span id="modalName"></span></p>
+            <p><strong>Course:</strong> <span id="modalCourse"></span></p>
+            <p><strong>Phone:</strong> <span id="modalPhone"></span></p>
+            <hr>
+            <p><strong>Email:</strong> <span id="modalEmail"></span></p>
+            <p><strong>Address:</strong> <span id="modalAddress"></span></p>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================
+         EDIT STUDENT MODAL
+         ================================ -->
+    <div class="modal fade" id="editStudentModal" tabindex="-1" aria-labelledby="editStudentModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="editStudentModalLabel">Edit Student Details</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body" style="max-height: 80vh; overflow-y: auto;">
+            <form id="editStudentForm">
+
+              <!-- Personal Information -->
+              <h5 class="fw-bold text-primary mb-3 border-bottom pb-2">Personal Information</h5>
+              <input type="hidden" id="updateUserId">
+              <input type="hidden" id="updateStudentId">
+
+              
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <!-- FIX: changed to input (not readonly span) so JS can set .value -->
+                  <label class="form-label">Admission Number (Read-only)</label>
+                  <input type="text" class="form-control" id="editAdmission" readonly style="background-color: #f5f5f5;">
+                </div>
+
+                <div class="col-md-6">
+                  <label for="editPhone" class="form-label">Phone Number</label>
+                  <input type="text" id="editPhone" class="form-control" placeholder="Enter Phone Number">
+                </div>
+
+                <div class="col-md-6">
+                  <label for="editDob" class="form-label">Date of Birth</label>
+                  <input type="date" id="editDob" class="form-control">
+                </div>
+
+                <div class="col-md-6">
+                  <label for="editAddress" class="form-label">Address</label>
+                  <input type="text" id="editAddress" class="form-control" placeholder="Enter Your Address">
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label">Gender</label>
+                  <div class="d-flex gap-3">
+                    <div class="form-check">
+                      <input type="radio" name="editGender" value="Male" class="form-check-input" id="editGenderMale">
+                      <label class="form-check-label" for="editGenderMale">Male</label>
+                    </div>
+                    <div class="form-check">
+                      <input type="radio" name="editGender" value="Female" class="form-check-input" id="editGenderFemale">
+                      <label class="form-check-label" for="editGenderFemale">Female</label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Academic Information -->
+              <h5 class="fw-bold text-primary mb-3 border-bottom pb-2 mt-4">Academic Information</h5>
+
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label for="editCourse" class="form-label">Course</label>
+                  <select id="editCourse" class="form-select">
+                    <option value="">Select Course</option>
+                  </select>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="editBatch" class="form-label">Batch</label>
+                  <select id="editBatch" class="form-select">
+                    <option value="">Select Batch</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Address Details -->
+              <h5 class="fw-bold text-primary mb-3 border-bottom pb-2 mt-4">Address Details</h5>
+
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label for="editState" class="form-label">State</label>
+                  <select id="editState" class="form-select">
+                    <option value="">Select State</option>
+                  </select>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="editDistrict" class="form-label">District</label>
+                  <select id="editDistrict" class="form-select">
+                    <option value="">Select District</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Document Upload -->
+              <h5 class="fw-bold text-primary mb-3 border-bottom pb-2 mt-4">Upload Document</h5>
+
+              <div class="d-flex gap-3 align-items-center mb-3">
+                <button type="button" class="btn btn-outline-primary" id="editUploadDocumentBtn">
+                  <i class="bi bi-file-earmark-arrow-up"></i> Choose Document
+                </button>
+                <span id="editDocumentName" class="text-muted">No file chosen</span>
+                <input type="file" id="editUploadDocument" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx" style="display:none;">
+              </div>
+
+              <!-- Photo Section -->
+              <!-- FIX #6: Added missing camera button back -->
+              <h5 class="fw-bold text-primary mb-3 border-bottom pb-2 mt-4">Upload or Take Photo</h5>
+
+              <div class="photo-section w-100 mb-3">
+                <img id="editPhotoPreview" class="photo-preview" src="../assets/img/default-user.png" alt="Photo Preview"
+                  style="max-width: 200px; max-height: 200px; border-radius: 10px; margin-bottom: 10px;">
+                <video id="editCameraStream" width="200" height="200" autoplay
+                  style="display:none; border-radius:10px; margin-bottom: 10px;"></video>
+                <div class="photo-buttons d-flex gap-3 flex-wrap">
+                  <button type="button" id="editUploadPhotoBtn" class="btn btn-outline-primary">
+                    <i class="bi bi-cloud-arrow-up"></i> <span class="btn-text">Upload a Photo</span>
+                  </button>
+                  <!-- FIX #6: Camera button was referenced in JS but missing in HTML -->
+                  <button type="button" id="editStartCameraBtn" class="btn btn-outline-secondary">
+                    <i class="bi bi-camera"></i> <span class="btn-text">Take a Photo</span>
+                  </button>
+                </div>
+                <input type="file" id="editUploadPhoto" accept="image/*" style="display:none;">
+              </div>
+              
+              <!-- Form Actions -->
+              <div class="d-flex gap-2 mt-4 mb-3">
+                <button type="submit" class="btn btn-primary btn-lg">
+                  <i class="bi bi-check-circle me-2"></i>Save Changes
+                </button>
+                <button type="button" class="btn btn-secondary btn-lg" data-bs-dismiss="modal">
+                  <i class="bi bi-x-lg me-2"></i>Cancel
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================
+         CREATE STUDENT MODAL
+         ================================ -->
+    <div class="modal fade" id="createStudentModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+
+          <div class="modal-header">
+            <h5 class="modal-title">Create Student</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+
+          <div class="modal-body" style="max-height: 80vh; overflow-y: auto;">
+            <form id="createStudentForm">
+
+              <!-- Personal Information -->
+              <h5 class="fw-bold text-primary mb-3 border-bottom pb-2">Personal Information</h5>
+
+              <input type="hidden" id="createUserId">
+
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label class="form-label">Phone Number</label>
+                  <input type="text" id="createPhone" class="form-control" placeholder="Enter Phone Number">
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label">Date of Birth</label>
+                  <input type="date" id="createDob" class="form-control">
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label">Address</label>
+                  <input type="text" id="createAddress" class="form-control" placeholder="Enter Your Address">
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label">Gender</label>
+                  <div class="d-flex gap-3">
+                    <div class="form-check">
+                      <input type="radio" name="createGender" value="Male" class="form-check-input" id="createGenderMale">
+                      <label class="form-check-label" for="createGenderMale">Male</label>
+                    </div>
+                    <div class="form-check">
+                      <input type="radio" name="createGender" value="Female" class="form-check-input" id="createGenderFemale">
+                      <label class="form-check-label" for="createGenderFemale">Female</label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Address -->
+              <!-- FIX #1: createState/createDistrict now properly wired in JS -->
+              <h5 class="fw-bold text-primary mb-3 border-bottom pb-2 mt-4">Address Details</h5>
+
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label class="form-label">State</label>
+                  <select id="createState" class="form-select">
+                    <option value="">Select State</option>
+                  </select>
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label">District</label>
+                  <select id="createDistrict" class="form-select">
+                    <option value="">Select District</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Document -->
+              <h5 class="fw-bold text-primary mb-3 border-bottom pb-2 mt-4">Upload Document</h5>
+
+              <div class="d-flex gap-3 align-items-center mb-3">
+                <!-- FIX #2: Button now wired in JS -->
+                <button type="button" class="btn btn-outline-primary" id="createUploadDocumentBtn">
+                  <i class="bi bi-file-earmark-arrow-up"></i> Choose Document
+                </button>
+                <span id="createDocumentName" class="text-muted">No file chosen</span>
+                <input type="file" id="createUploadDocument" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx" style="display:none;">
+              </div>
+
+              <!-- Photo -->
+              <h5 class="fw-bold text-primary mb-3 border-bottom pb-2 mt-4">Upload Photo</h5>
+
+              <div class="photo-section w-100 mb-3">
+                <!-- FIX #5: consistent default photo path -->
+                <img id="createPhotoPreview" class="photo-preview" src="../assets/img/default-user.png"
+                  style="max-width:200px; border-radius:10px; margin-bottom:10px;">
+                <!-- FIX #2: Photo input and button now wired in JS -->
+                <input type="file" id="createUploadPhoto" accept="image/*" style="display:none;">
+                <button type="button" id="createUploadPhotoBtn" class="btn btn-outline-primary mt-2">
+                  <i class="bi bi-cloud-arrow-up"></i> Upload Photo
+                </button>
+              </div>
+
+              <!-- Actions -->
+              <div class="d-flex gap-2 mt-4 mb-3">
+                <button type="submit" class="btn btn-primary btn-lg">Create Student</button>
+                <button type="button" class="btn btn-secondary btn-lg" data-bs-dismiss="modal">Cancel</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- ================================
+         FIX #7: DELETE CONFIRMATION MODAL (now actually used)
+         ================================ -->
+    <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="deleteModalLabel">Confirm Delete</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            Are you sure you want to delete student: <strong id="deleteStudentName"></strong>?
+            <div class="alert alert-warning mt-2">
+              <small><i class="bi bi-exclamation-triangle"></i> This action cannot be undone.</small>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-danger" id="confirmDeleteBtn">
+              <i class="bi bi-trash"></i> Delete Student
+            </button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../js/jquery.min.js"></script>
+  <script src="../js/bootstrap.bundle.min.js"></script>
+  <script src="../js/datepicker.min.js"></script>
+  <script src="../js/manage-student.js"></script>
+  <script src="../js/header.js"></script>
+</body>
+</html>

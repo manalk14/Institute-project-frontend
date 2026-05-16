@@ -1,0 +1,135 @@
+  .body {
+            background-color: #8951e3bd;
+            font-family: 'Roboto', sans-serif;
+        }
+  
+  
+  /* Quick Links Section */
+        .quick-links-section {
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--primary-color);
+            display: inline-block;
+            /* text-decoration: underline #8951e3bd; */
+        }
+        
+        .quick-link-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px 15px;
+            box-shadow: var(--card-shadow);
+            border: none;
+            height: 100%;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+        
+        .quick-link-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--primary-color);
+        }
+        
+        .quick-link-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--hover-shadow);
+        }
+        
+        .quick-link-card i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .card-students i { color: var(--primary-color); }
+        .card-schedule i { color: var(--warning-color); }
+        .card-attendance i { color: var(--success-color); }
+        .card-assignments i { color: var(--danger-color); }
+
+          .welcome-card {
+            
+           
+            
+            box-shadow: var(--card-shadow);
+            border: none;
+            transition: transform 0.3s ease;
+        }
+        
+       
+        
+        .welcome-card h1 {
+            
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 5px;
+        }
+        
+        .welcome-card p {
+            font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+            color: black;
+            font-size: 1.1rem;
+        }
+
+        /* Background shapes */
+
+        .bg-shape-1 {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  background: rgba(255,255,255,.08);
+  border-radius: 50%;
+  top: -80px;
+  left: -80px;
+  z-index: -1;
+}
+
+.bg-shape-2 {
+  width: 200px;
+  height: 200px;
+  background: rgba(255, 255, 255, 0.05);
+  bottom: -80px;
+  right: -0px; 
+  border-radius: 50%;
+  z-index: -1;
+  position: absolute;
+}
+
+.bg-shape-3 {
+  width: 200px;
+  height: 200px;
+  background: rgba(255, 255, 255, 0.08);
+  top: 10%;
+  left: 60%;
+    position: absolute;
+  border-radius: 50%;
+  z-index: -1;
+}
+.bg-shape-4 {
+  width: 150px;
+  height: 150px;
+  background: rgba(255, 255, 255, 0.08);
+  top: 60%;
+  left: -3%;
+    position: absolute;
+  border-radius: 50%;
+  z-index: -1;
+}
+
+
+/* deadine list */
+.listss{
+    background-color: rgba(190, 188, 186, 0.723);
+}

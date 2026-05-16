@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="import" href="../css/bootsrap.css">
+        <link rel="stylesheet" href="../css/bootsrtap.min.css">
+        <link rel="stylesheet" href="../css/bootsrap.icons.css">
+        <link rel="stylesheet" href="../css/leave-application.css">
+      
+
+    </head>
+    <body class="body">
+        <div id="nav-condainer"></div>
+        <div class="container  p-4 main-content">
+            <h3>Leave Application</h3>
+
+              
+        <form id="leaveForm">
+            <!-- Leave Type -->
+            <div class="mb-4">
+                <label class="form-label">Leave Type</label>
+                <select class="form-select" id="leaveType" required>
+                    <option value="">Select Leave Type</option>
+                    <option value="SICK">Sick Leave</option>
+                    <option value="PERSONAL">Personal Leave</option>
+                    <option value="VACATION">Vacation</option>
+                    <option value="MATERNITY">Maternity Leave</option>
+                    <option value="PATERNITY">Paternity Leave</option>
+                    <option value="OTHER">Other</option>
+                </select>
+            </div>
+
+            <!-- Date From and To -->
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">From Date</label>
+                    <input type="date" class="form-control" id="fromDate" required>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">To Date</label>
+                    <input type="date" class="form-control" id="toDate" required>
+                </div>
+            </div>
+
+            <!-- Reason -->
+            <div class="mb-4">
+                <label class="form-label">Reason</label>
+                <textarea
+                    class="form-control"
+                    id="reason"
+                    rows="4"
+                    placeholder="Please provide details for your leave request"
+                    required
+                ></textarea>
+                <div class="form-text">Provide a clear and concise reason for your leave request.</div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-send me-2"></i>Apply Leave
+            </button>
+        </form>
+        </div>
+         <div class="container table-container">
+        <h4 class="table-title"><i class="bi bi-list-check me-2"></i>Leave History</h4>
+        
+        <div class="table-responsive">
+            <table class="table table-hover" id="leaveTable">
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Type of Absence</th>
+                        <th>Reason</th>
+                        <th>Absence From</th>
+                        <th>Absence Through</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="leaveTableBody">
+                    <!-- Table rows will be populated by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="text-center mt-3 text-muted" id="noLeaveMessage">
+            <p>No leave applications yet. Submit your first request above.</p>
+        </div>
+    </div>
+
+
+        <!-- Background shapes -->
+  <div class="bg-shape-1"></div>
+  <div class="bg-shape-2"></div>
+  <div class="bg-shape-3"></div>
+  <div class="bg-shape-4"></div>
+
+<script src="../js/bootstrap.bundle.min.js"></script>
+<script type="module" src="../js/leave-application.js"></script>
+<script src="../js/header.js"></script>
+</body>
+</html>

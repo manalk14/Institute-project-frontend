@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="../css/bootsrap.css">
+        <link rel="stylesheet" href="../css/bootsrap.icons.css">
+        <!-- <link rel="stylesheet" href="../css/bootsrtap.min.css"> -->
+        <link rel="stylesheet" href="../css/notes.css">
+    </head>
+    <body class="body">
+
+        <div id="nav-condainer"></div>
+          <div class="mt-5">
+            <h3>Notes</h3>
+        </div>
+        
+
+        <div class="notes-container">
+            <h4 class="table-title"><i class="bi bi-journal-text me-2"></i>Available Notes</h4>
+            
+            <div class="table-responsive">
+                <table class="table" id="notesTable">
+                    <thead>
+                        <tr>
+                            <th>NO.</th>
+                            <th>Course Name</th>
+                            <th>Topic</th>
+                            <th>File</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="notesTableBody">
+                        <!-- Table rows will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="no-data-message" id="noNotesMessage">
+                <p>No notes available yet. Please check back later.</p>
+            </div>
+        </div>
+
+        <div class="bg-shape-1"></div>
+        <div class="bg-shape-2"></div>
+        <div class="bg-shape-3"></div>
+        <div class="bg-shape-4"></div>
+
+        <script src="../js/bootstrap.bundle.min.js"></script>
+        <script type="module" src="../js/notes.js"></script>
+        <script src="../js/header.js"></script>
+    </body>
+</html>

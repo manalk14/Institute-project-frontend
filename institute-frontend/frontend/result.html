@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="../css/bootsrap.css">
+    <link rel="stylesheet" href="../css/bootsrap.icons.css">
+    <link rel="stylesheet" href="../css/bootsrtap.min.css">
+    <link rel="stylesheet" href="../css/mcq-exam.css"> 
+</head>
+
+<body class="body">
+
+    <div id="nav-condainer"></div>
+
+    <div class="mt-5">
+        <h3>Exam Results</h3>
+    </div>
+
+    <div class="exam-container">
+
+        <h4 class="table-title">
+            <i class="bi bi-bar-chart-line me-2"></i>My Result Summary
+        </h4>
+
+        <!-- Student Info Block -->
+        <div class="card p-3 mb-4" id="studentInfo">
+            <h5 class="mb-2">Student Information</h5>
+            <p id="studentName"><strong>Name:</strong> Loading...</p>
+            <p id="studentId"><strong>Student ID:</strong> Loading...</p>
+            <p id="studentBatch"><strong>Batch:</strong> Loading...</p>
+            <p id="studentMode"><strong>Mode:</strong> Loading...</p>
+
+        </div>
+
+        <!-- Results Table -->
+        <div class="table-responsive">
+            <table class="table" id="resultTable">
+                <thead>
+                    <tr>
+                        <th>NO.</th>
+                        <th>Exam</th>
+                        <th>Marks Scored</th>
+                        <th>Grade</th>
+                        <th>Status</th>
+                        <th>Remarks</th>
+                    </tr>
+                </thead>
+                <tbody id="resultTableBody"></tbody>
+            </table>
+        </div>
+
+        <!-- No Result Message -->
+        <!-- <div class="no-data-message" id="noResultsMessage" style="display:none;">
+            <p>No results available.</p>
+        </div> -->
+
+        <!-- Summary Card -->
+        <!-- <div class="card p-3 mt-4" id="summaryCard" style="display:none;">
+            <h5 class="mb-2">Overall Performance</h5>
+
+            <p id="summaryTotalMarks"></p>
+            <p id="summaryObtained"></p>
+            <p id="summaryPercentage"></p>
+            <hr>
+            <h6 id="summaryStatus"></h6>
+        </div> -->
+
+    </div>
+
+    <div class="bg-shape-1"></div>
+    <div class="bg-shape-2"></div>
+    <div class="bg-shape-3"></div>
+    <div class="bg-shape-4"></div>
+
+    <script src="../js/bootstrap.bundle.min.js"></script>
+    <script src="../js/header.js"></script>
+    <script type="module" src="../js/result.js"></script>
+
+</body>
+</html>

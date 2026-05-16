@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="../css/bootsrtap.min.css">
+    <link rel="stylesheet" href="../css/bootsrap.icons.css">
+    <link rel="stylesheet" href="../css/leave-application.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="body">
+
+<div id="nav-condainer"></div>
+
+<div class="container p-4 main-content">
+
+    <h3 class="mb-4">My Attendance Report</h3>
+
+    <!-- Attendance Overview -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="m-0">Attendance Overview</h5>
+        </div>
+
+        <div class="card-body">
+
+            <div class="row text-center mb-4">
+
+                <div class="col-md-2 col-6 mb-3">
+                    <div class="stat-box bg-light p-3 rounded shadow-sm">
+                        <div class="stat-value" id="totalClasses">0</div>
+                        <div class="stat-label">Total</div>
+                    </div>
+                </div>
+
+                <div class="col-md-2 col-6 mb-3">
+                    <div class="stat-box p-3 rounded shadow-sm" style="background: rgba(46,204,113,0.1);">
+                        <div class="stat-value" id="presentCount" style="color:#2ecc71;">0</div>
+                        <div class="stat-label">Present</div>
+                    </div>
+                </div>
+
+                <div class="col-md-2 col-6 mb-3">
+                    <div class="stat-box p-3 rounded shadow-sm" style="background: rgba(231,76,60,0.1);">
+                        <div class="stat-value" id="absentCount" style="color:#e74c3c;">0</div>
+                        <div class="stat-label">Absent</div>
+                    </div>
+                </div>
+
+                <div class="col-md-2 col-6 mb-3">
+                    <div class="stat-box p-3 rounded shadow-sm" style="background: rgba(243,156,18,0.1);">
+                        <div class="stat-value" id="lateCount" style="color:#f39c12;">0</div>
+                        <div class="stat-label">Late</div>
+                    </div>
+                </div>
+
+                <div class="col-md-2 col-6 mb-3">
+                    <div class="stat-box p-3 rounded shadow-sm" style="background: rgba(52,152,219,0.1);">
+                        <div class="stat-value" id="excusedCount" style="color:#3498db;">0</div>
+                        <div class="stat-label">Excused</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Attendance Percentage -->
+            <div class="mb-4">
+                <div class="d-flex justify-content-between fw-bold mb-1">
+                    <span>Attendance Percentage</span>
+                    <span id="attendancePercent">0%</span>
+                </div>
+
+                <div class="progress" style="height: 12px;">
+                    <div class="progress-bar" id="percentBar" style="width: 0%;"></div>
+                </div>
+            </div>
+
+            <!-- Chart -->
+            <div style="height: 300px;">
+                <canvas id="attendanceChart"></canvas>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Attendance Records Table -->
+    <div class="card">
+        <div class="card-header">
+            <h5 class="m-0">Attendance Records</h5>
+        </div>
+
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover" id="attendanceTable">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Course</th>
+                            <th>Status</th>
+                            <!-- <th>Remarks</th> -->
+                        </tr>
+                    </thead>
+                    <tbody id="attendanceBody">
+                        <!-- Dynamic rows -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="text-center mt-3 text-muted" id="noAttendanceMessage">
+                <p>No attendance records available.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Background Shapes -->
+<div class="bg-shape-1"></div>
+<div class="bg-shape-2"></div>
+<div class="bg-shape-3"></div>
+<div class="bg-shape-4"></div>
+
+<script src="../js/bootstrap.bundle.min.js"></script>
+<script type="module" src="../js/student_attendance.js"></script>
+<script src="../js/header.js"></script>
+
+
+<script>
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,124 @@
+:root {
+  --primary: #4a6bff;
+  --secondary: #6a11cb;
+  --shadow: 0 10px 30px rgba(0,0,0,.1);
+}
+
+/* Base */
+body {
+  font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-x: hidden;
+}
+
+/* Background shape */
+.bg-shape-1 {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  background: rgba(255,255,255,.08);
+  border-radius: 50%;
+  top: -80px;
+  left: -80px;
+  z-index: -1;
+}
+
+.bg-shape-2 {
+  width: 200px;
+  height: 200px;
+  background: rgba(255, 255, 255, 0.05);
+  bottom: -80px;
+  right: -80px; 
+  border-radius: 50%;
+  z-index: -1;
+}
+
+.bg-shape-3 {
+  width: 150px;
+  height: 150px;
+  background: rgba(255, 255, 255, 0.08);
+  top: 50%;
+  left: 10%;
+    position: absolute;
+  border-radius: 50%;
+  z-index: -1;
+}
+/* Layout */
+.login-container {
+  max-width: 1100px;
+  width: 100%;
+  
+}
+
+.brand-section {
+  color: #fff;
+  padding: 30px;
+}
+
+.brand-logo {
+  font-size: 3rem;
+  font-weight: 700;
+}
+
+/* Card */
+.login-card {
+   background-color: white;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: var(--transition);
+  border: none;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.card-header {
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  color: #fff;
+  text-align: center;
+  padding: 24px;
+  border-radius: 10%;
+  border-bottom: none;
+}
+
+.card-body {
+  padding: 35px;
+}
+
+/* Form */
+.input-group-text {
+  background: #f0f4ff;
+  border: none;
+  color: var(--primary);
+}
+
+.form-control {
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.form-control:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 .2rem rgba(74,107,255,.25);
+}
+
+/* Button */
+.btn-login {
+  width: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 14px;
+  font-weight: 600;
+}
+
+.btn-login:hover {
+  opacity: .9;
+}

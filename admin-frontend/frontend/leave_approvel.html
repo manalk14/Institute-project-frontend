@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leave Application Management</title>
+    <link rel="stylesheet" href="../css/bootsrap.css">
+    <link rel="stylesheet" href="../css/bootsrap.icons.css">
+    <link rel="stylesheet" href="../css/bootsrtap.min.css">
+    <link rel="stylesheet" href="../css/leave_approvel.css">
+</head>
+
+<body>
+    <div id="nav-container"></div>
+
+    <!-- Action Modal -->
+    <div class="modal fade" id="actionModal" tabindex="-1" aria-labelledby="actionModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="actionModalLabel">Leave Application Action</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    
+                    <!-- Student Name - Improved semantic structure -->
+                    <div class="row mb-3 align-items-center">
+                        <div class="col-4">
+                            <strong class="fw-bold">Student Name</strong>
+                        </div>
+                        <div class="col-8">
+                            <span id="modalStudentName" class="d-block"></span>
+                        </div>
+                    </div>
+
+                    <!-- Leave Type -->
+                    <div class="row mb-3 align-items-center">
+                        <div class="col-4">
+                            <strong class="fw-bold">Leave Type</strong>
+                        </div>
+                        <div class="col-8">
+                            <span id="modalLeaveType" class="d-block"></span>
+                        </div>
+                    </div>
+
+                    <!-- Dates -->
+                    <div class="row mb-3 align-items-center">
+                        <div class="col-4">
+                            <strong class="fw-bold">Dates</strong>
+                        </div>
+                        <div class="col-8">
+                            <span id="modalDates" class="d-block"></span>
+                        </div>
+                    </div>
+
+                    <!-- Reason (Read-only) -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">
+                            Reason
+                            <span class="badge bg-secondary ms-2" title="Reason cannot be edited">
+                                <i class="bi bi-lock-fill me-1"></i>Read-only
+                            </span>
+                        </label>
+                        <textarea id="modalReason" class="form-control" rows="3" readonly
+                            aria-label="Leave reason (read-only)"></textarea>
+                    </div>
+
+                    <!-- Current Status -->
+                    <div class="row mb-3 align-items-center">
+                        <div class="col-4">
+                            <strong class="fw-bold">Current Status</strong>
+                        </div>
+                        <div class="col-8">
+                            <span id="modalCurrentStatus" class="d-block"></span>
+                        </div>
+                    </div>
+
+                    <!-- Remarks (Editable) -->
+                    <div class="mb-3">
+                        <label for="actionRemarks" class="form-label fw-bold">Remarks (Optional)</label>
+                        <textarea class="form-control" id="actionRemarks" rows="3" placeholder="Enter your remarks..."
+                            aria-describedby="remarksHelp"></textarea>
+                        <div id="remarksHelp" class="form-text">Add any additional comments or notes about your
+                            decision.</div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-success" id="approveBtn"
+                        aria-label="Approve leave application">
+                        <i class="bi bi-check-circle-fill me-1"></i>
+                        <span>Approve</span>
+                    </button>
+                    <button type="button" class="btn btn-danger" id="rejectBtn" aria-label="Reject leave application">
+                        <i class="bi bi-x-circle-fill me-1"></i>
+                        <span>Reject</span>
+                    </button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" aria-label="Cancel action">
+                        <i class="bi bi-x-lg me-1"></i>
+                        <span>Cancel</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container my-4">
+        <h1 class="h2 mb-4 text-white">Leave Application Management</h1>
+
+        <!-- Search and Filter Section -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <div class="row g-3">
+                    <!-- Search Input -->
+                    <div class="col-md-4">
+                        <label for="searchInput" class="form-label">
+                            <i class="bi bi-search me-1"></i>Search
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text" id="searchAddon">
+                                <i class="bi bi-person"></i>
+                            </span>
+                            <input type="text" class="form-control" id="searchInput"
+                                placeholder="Search by student name..." aria-label="Search by student name"
+                                aria-describedby="searchAddon">
+                        </div>
+                    </div>
+
+                    <!-- Status Filter -->
+                    <div class="col-md-4">
+                        <label for="statusFilter" class="form-label">
+                            <i class="bi bi-funnel me-1"></i>Status
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text" id="statusFilterAddon">
+                                <i class="bi bi-filter-circle"></i>
+                            </span>
+                            <select class="form-select" id="statusFilter" aria-label="Filter by status"
+                                aria-describedby="statusFilterAddon">
+                                <option value="">All Status</option>
+                                <option value="PENDING">Pending</option>
+                                <option value="APPROVED">Approved</option>
+                                <option value="REJECTED">Rejected</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Date Filter -->
+                    <div class="col-md-4">
+                        <label for="dateFilter" class="form-label">
+                            <i class="bi bi-calendar-range me-1"></i>Date Range
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text" id="dateFilterAddon">
+                                <i class="bi bi-calendar-date"></i>
+                            </span>
+                            <input type="date" class="form-control" id="dateFilter" aria-label="Filter by date"
+                                aria-describedby="dateFilterAddon">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reset Button -->
+                <div class="d-flex justify-content-end mt-3">
+                    <button type="button" class="btn btn-outline-secondary" id="resetBtn">
+                        <i class="bi bi-arrow-clockwise me-1"></i>
+                        Reset Filters
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- CORRECT - Empty and hidden -->
+        <div class="alert" id="pageInfo" style="display: none;"></div>
+
+        <style>
+            #pageInfo {
+                display: none !important;
+            }
+        </style>
+
+        <!-- Applications Table -->
+        <div class="card">
+            <div class="card-body">
+                <div class="table-responsive" id="tableWrapper">
+                    <table class="table table-bordered align-middle" aria-describedby="tableDescription">
+                        <caption id="tableDescription" class="visually-hidden">Leave applications list with student
+                            details, dates, status, and actions</caption>
+                        <thead class="table-light">
+                            <tr>
+                                <th scope="col" class="text-center">#</th>
+                                <th scope="col" id="student-name">Student Name</th>
+                                <th scope="col" id="leave-type">Leave Type</th>
+                                <th scope="col" class="text-center">Start Date</th>
+                                <th scope="col" class="text-center">End Date</th>
+                                <th scope="col">Reason</th>
+                                <th scope="col" class="text-center">Applied Date</th>
+                                <th scope="col" class="text-center">Status</th>
+                                <th scope="col" class="text-center">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaveTableBody">
+                            <tr>
+                                <td colspan="9" class="text-center py-4">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">Loading applications...</span>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="../js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="../js/leave_approvel.js"></script>
+    <script src="../js/header.js"></script>
+</body>
+
+</html>

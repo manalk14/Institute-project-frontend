@@ -1,0 +1,18 @@
+:root {
+  --primary: #4a6bff;
+  --secondary: #6a11cb;
+  --shadow: 0 10px 30px rgba(0,0,0,.1);
+}
+
+/* Base */
+body {
+  font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-x: hidden;
+}
+

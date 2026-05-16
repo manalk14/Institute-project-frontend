@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <link rel="stylesheet" href="../css/bootsrap.css">
+  <link rel="stylesheet" href="../css/bootsrap.icons.css">
+  <link rel="stylesheet" href="../css/bootsrtap.min.css">
+  <link rel="stylesheet" href="../css/add-student.css">
+  <link rel="stylesheet" href="../css/boostrap-datepicker.min.css">
+</head>
+
+<body class="body">
+  <div id="nav-container"></div>
+  <div class="container my-4 mt-5">
+    <!-- Page title -->
+    <h2 class="text-white">Add Student</h2>
+
+    <!-- Student Form -->
+    <form id="studentForm" class="card shadow-lg p-4" action="#" method="post">
+
+      <!-- Personal Information -->
+      <h5 class="fw-bold text-primary mb-3 border-bottom pb-2">
+        Personal Information
+      </h5>
+
+      <div class="row g-3">
+        <div class="col-md-6 input-icon">
+          <select id="user" name="user" class="form-select">
+            <option value="">Select User</option>
+          </select>
+          <div id="error-user" class="text-danger small mt-1"></div>
+        </div>
+
+        <div class="col-md-6 input-icon" style="position: relative; display: flex; align-items: center;">
+
+          <input type="text" id="phoneNumber" class="form-control" placeholder="Enter Phone Number"
+            style="border-radius: 0 8px 8px 0; flex: 1; margin-left: -1px;">
+
+          <!-- Error spans -->
+          <div id="error-phoneNumber" class="text-danger small mt-1"
+            style="position: absolute; bottom: -20px; left: 150px;"></div>
+        </div>
+
+        <!-- <div class="col-md-6 input-icon">
+          <input type="email" id="emailAddress" name="emailAddress" class="form-control" placeholder="Email Address">
+          <div class="text-danger small mt-1" id="error-emailAddress"></div>
+        </div> -->
+
+        <div class="col-md-6 input-icon">
+          <input type="text" id="dob" name="dob" class="form-control" placeholder="DD/MM/YYYY">
+        </div>
+
+        <div class="col-md-6 input-icon">
+          <input type="text" id="addrass" name="addrass" class="form-control" placeholder="Enter Your Address">
+          <div class="text-danger small mt-1" id="Error-address"></div>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label d-block">Gender</label>
+          <div class="d-flex gap-3">
+            <div><input type="radio" name="gender" value="Male"> Male</div>
+            <div><input type="radio" name="gender" value="Female"> Female</div>
+          </div>
+        </div>
+
+        <!-- close row here -->
+
+        <!-- Academic Information -->
+        <h5 class="fw-bold text-primary mt-4 mb-3 border-bottom pb-2">
+          Academic Information
+        </h5>
+        <div class="row g-3">
+          <div class="col-md-4 input-icon">
+            <select id="course" name="course" class="form-select">
+              <option value="" type="selected">Select Course</option>
+            </select>
+            <div id="error-course" class="text-danger small mt-1"></div>
+          </div>
+
+          <div class="col-md-4 input-icon">
+            <select id="batch" name="batch" class="form-select">
+              <option value="">Select Batch</option>
+            </select>
+            <div id="error-batch" class="text-danger small mt-1"></div>
+          </div>
+          <div class="row align-items-center mb-3">
+          </div>
+        </div>
+
+        <!-- Address Details -->
+        <h5 class="fw-bold text-primary mt-4 mb-3 border-bottom pb-2">
+          Address Details
+        </h5>
+        <div class="row g-3">
+          <div class="col-md-4 input-icon">
+            <select id="state" name="state" class="form-select">
+              <option value="">Select State</option>
+            </select>
+            <div id="error-state" class="text-danger small mt-1"></div>
+          </div>
+
+          <div class="col-md-4 input-icon">
+            <select id="district" name="district" class="form-select">
+              <option value="">Select District</option>
+            </select>
+            <div id="error-district" class="text-danger small mt-1"></div>
+          </div>
+        </div>
+        <!-- document upload -->
+        <h5 class="fw-bold text-primary mt-4 mb-3 border-bottom pb-2">
+          Upload Document
+        </h5>
+
+        <div class="d-flex gap-3 align-items-center mb-3">
+          <button type="button" class="btn btn-outline-primary" id="uploadDocumentBtn">
+            Choose Document
+          </button>
+
+          <span id="documentName" class="text-white">No file chosen</span>
+
+          <input type="file" id="uploadDocument" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx" style="display:none;">
+        </div>
+
+        <!-- Photo Section -->
+        <h5 class="fw-bold text-primary mt-4 mb-3 border-bottom pb-2">
+          Upload or Take Photo
+        </h5>
+        <div class="photo-section w-100">
+          <img id="photoPreview" class="photo-preview" src="#" alt="Photo Preview">
+          <video id="cameraStream" width="200" height="200" autoplay style="display:none; border-radius:10px;"></video>
+          <div class="photo-buttons d-flex gap-3">
+            <button type="button" id="startCameraBtn" class="btn btn-outline-primary">
+              <i class="bi bi-camera"></i> <span class="btn-text">Take a Photo</span>
+            </button>
+            <button type="button" id="uploadPhotoBtn" class="btn btn-outline-primary">
+              <i class="bi bi-cloud-arrow-up"></i> <span class="btn-text">Upload a Photo</span>
+            </button>
+          </div>
+          <input type="file" id="uploadPhoto" accept="image/*" style="display:none;">
+          <input type="hidden" name="photoBase64" id="photoBase64">
+        </div>
+
+        <!-- Submit Button -->
+        <div class="form-actions text-center mt-4">
+          <button type="submit" class="btn btn-primary btn-lg px-5">
+            <span class="btn-text"><i class="bi bi-person-add me-2"></i>Create Student Account</span>
+          </button>
+        </div>
+        <div id="formMessage" class="text-center text-danger mb-3"></div>
+    </form>
+  </div>
+
+  <div id="toast" style="position:fixed; top:20px; right:20px; z-index:9999; display:none;
+            padding:12px 18px; border-radius:6px; color:#fff; font-weight:500;">
+  </div>
+
+
+  <!-- JavaScript Files -->
+  <script src="../js/jquery.min.js"></script>
+  <script src="../js/bootstrap.bundle.min.js"></script>
+  <script src="../js/datepicker.min.js"></script>
+  <script type="module" src="../js/add-student.js"></script>
+  <script src="../js/header.js"></script>
+
+</body>
+
+</html>

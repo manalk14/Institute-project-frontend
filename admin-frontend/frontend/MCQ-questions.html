@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCQ Management</title>
+
+    <link rel="stylesheet" href="../css/bootsrap.css">
+    <link rel="stylesheet" href="../css/bootsrap.icons.css">
+    <link rel="stylesheet" href="../css/bootsrtap.min.css">
+    <link rel="stylesheet" href="../css/add-batch.css">
+</head>
+
+<body>
+<div id="nav-container"></div>
+
+<div class="container mt-5">
+    
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="text-white">
+            <h1>MCQ Practice</h1>
+            <p class="small-note mb-0">Manage MCQ Questions – create, view and update question bank</p>
+        </div>
+
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#questionModal">
+            <i class="bi bi-plus-circle me-1"></i> Add New Question
+        </button>
+    </div>
+
+    <div id="alertPlaceholder"></div>
+
+    <!-- Table -->
+    <div class="card shadow-sm">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center">
+            <h5 class="mb-0"><i class="bi bi-kanban me-2"></i>All Questions</h5>
+            <div class="input-group input-group-sm" style="width: 250px;">
+                <input type="text" id="searchInput" class="form-control" placeholder="Search questions...">
+            </div>
+        </div>
+
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width: 50%">Question</th>
+                            <th style="width: 10%">Marks</th>
+                            <th style="width: 25%">Options</th>
+                            <th class="text-center" style="width: 15%">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="questionsTableBody">
+                        <tr id="loadingRow">
+                            <td colspan="4" class="text-center py-4">
+                                <div class="spinner-border spinner-border-sm me-2"></div>
+                                Loading questions…
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card-footer bg-white border-top">
+            <small id="questionCount" class="text-muted">0 questions found</small>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="questionModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+
+            <div class="modal-header bg-light">
+                <h5 class="modal-title" id="modalTitle"><i class="bi bi-plus-circle me-1"></i>Add New Question</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <form id="questionForm">
+                <div class="modal-body">
+                    <div class="row g-3">
+
+                        <!-- Question -->
+                        <div class="col-12">
+                            <label class="form-label">Question *</label>
+                            <textarea class="form-control" id="text" rows="2" required></textarea>
+                            <div class="invalid-feedback">Enter a question</div>
+                        </div>
+
+                        <!-- Chapter -->
+                        <div class="col-12">
+                            <label class="form-label">Chapter (optional)</label>
+                            <input type="text" id="chapter" class="form-control" placeholder="e.g., Chapter 1, Introduction">
+                            <small class="text-muted">Note: Chapter field is not in the database model</small>
+                        </div>
+
+                        <!-- Marks -->
+                        <div class="col-6">
+                            <label class="form-label">Marks *</label>
+                            <input type="number" id="marks" class="form-control" required>
+                        </div>
+
+                        <!-- Exam -->
+                        <div class="col-6">
+                            <label class="form-label">Exam *</label>
+                            <select id="exam" class="form-control" required>
+                                <option value="">-- Select Exam --</option>
+                            </select>
+                        </div>
+
+                        <!-- Options -->
+                        <div class="col-12">
+                            <label class="form-label">Options * <small class="text-muted">(Check the correct answer)</small></label>
+
+                            <div id="optionsContainer"></div>
+
+                            <button type="button" class="btn btn-outline-primary btn-sm mt-2" id="addOptionBtn">
+                                <i class="bi bi-plus"></i> Add Option
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="modal-footer bg-light">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+
+                    <button type="submit" class="btn btn-primary" id="saveBtn">
+                        <span id="saveBtnText">Save Question</span>
+                        <div id="formLoader" class="spinner-border spinner-border-sm ms-2 d-none"></div>
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+<script src="../js/bootstrap.bundle.min.js"></script>
+<script type=4"module" src="../js/mcq-questions.js"></script>
+<script src="../js/header.js"></script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="../css/bootsrap.css">
+  <link rel="stylesheet" href="../css/bootsrap.icons.css">
+  <link rel="stylesheet" href="../css/bootsrtap.min.css">
+  <link rel="stylesheet" href="../css/header.css">
+</head>
+
+<body>
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top navbar-transparent " id="mainNavbar">
+      <div class="container-fluid">
+
+        <!-- Brand (optional but recommended) -->
+        <a class="navbar-brand fw-bold" href="#">Admin panel</a>
+
+        <!-- Mobile Toggle -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+          aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navbar Items -->
+        <div class="collapse navbar-collapse justify-content-end " id="navbarNav">
+          <ul class="navbar-nav  gap-4">
+
+            <!-- Dashboard -->
+            <li class="nav-item">
+              <a class="nav-link active" href="dashboard.html">Dashboard</a>
+            </li>
+            
+
+            <!-- class dropdown -->
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown"
+                aria-expanded="false">
+                Program
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end">
+
+                <li><a class="dropdown-item" href="add-course.html">Manage Course</a></li>
+                <li><a class="dropdown-item" href="add-batch.html">Manage Batch</a></li>
+                <li><a class="dropdown-item" href="notifications.html">Publish Notification</a></li>
+                <li><a class="dropdown-item" href="notes.html">Manage Notes</a></li>
+
+                <!-- Nested Exam Management Dropdown -->
+                <li class="dropdown-submenu dropend">
+                  <a class="dropdown-item dropdown-toggle" href="#">Manage Online Exam</a>
+                  <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="MCQ-questions.html">Add Questions</a></li>
+                    <li><a class="dropdown-item" href="mcq-result.html">Results</a></li>
+                  </ul>
+                </li>
+                <li class="dropdown-submenu dropend">
+                  <a class="dropdown-item dropdown-toggle" href="#">Manage Offline Exam</a>
+                  <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="offline-exam-result.html">Add Marks</a></li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+
+            <!-- students Dropdown -->
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown"
+                aria-expanded="false">
+                Students
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item" href="add-student.html">Add Students</a></li>
+                <li><a class="dropdown-item" href="manage-students.html">Manage Students</a></li>
+                <li><a class="dropdown-item" href="leave_approvel.html">Leave Approval</a></li>
+                <li><a class="dropdown-item" href="enquiry.html">Students Enquiries</a></li>
+                <li class="dropdown-submenu dropend">
+                  <a class="dropdown-item dropdown-toggle" href="#">Manage Attendance</a>
+                  <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="attandance.html">Attendance</a></li>
+                    <li><a class="dropdown-item" href="update-attendance-id.html">Add Attendance ID </a></li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+
+            <!-- report dropdown -->
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown"
+                aria-expanded="false">
+                Reports
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item" href="student-report.html">Students Report</a></li>
+                <li><a class="dropdown-item" href="attandance-report.html">Attandance Report </a></li>
+                <!-- <li><a class="dropdown-item" href="program_report.html">Attandance Report </a></li> -->
+
+              </ul>
+            </li>
+
+           
+
+            <li>
+              <a class="nav-link active" href="#" data-bs-toggle="modal" data-bs-target="#logoutModal">
+                Logout
+              </a>
+            </li>
+
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- log out secction -->
+  <div class="modal fade" id="logoutModal" tabindex="-1" aria-labelledby="logoutModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="border-radius:1rem; box-shadow:0 10px 30px rgba(0,0,0,0.2);">
+        <div class="modal-header"
+          style="background: #8951e3bd; color:#fff; border-bottom:none; border-radius:1rem 1rem 0 0;">
+          <h5 class="modal-title" id="logoutModalLabel">Confirm Logout</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body text-center" style="padding:2rem; font-weight:500;">
+          Are you sure you want to logout?
+        </div>
+        <div class="modal-footer justify-content-center" style="border-top:none; padding-bottom:2rem;">
+          <button type="button" class="btn btn-danger btn-lg" id="logoutbtn"
+            style="border-radius:50px; padding:0.5rem 2rem;">
+            Logout
+          </button>
+
+          <button type="button" class="btn btn-secondary btn-lg" data-bs-dismiss="modal"
+            style="border-radius:50px; padding:0.5rem 2rem;">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <script src="../js/bootstrap.bundle.min.js"></script>
+  <script src="../js/header.js"></script>
+
+
+
+</body>
+
+</html>

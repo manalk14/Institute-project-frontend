@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="stylesheet" href="../css/bootsrap.css">
+    <link rel="stylesheet" href="../css/bootsrap.icons.css">
+    <link rel="stylesheet" href="../css/bootsrtap.min.css">
+    <link rel="stylesheet" href="../css/mcq-result.css">
+</head>
+
+<body>
+    <div id="nav-container"></div>
+
+    <main class="container-fluid main-container mt-5">
+        <div class="container-lg">
+            <div class="dashboard-section p-3 p-md-4 bg-white rounded-3 shadow-sm mt-5">
+                <h4 class="section-title mb-4">MCQ Results</h4>
+
+                <form id="filter-form" class="row g-3 mb-4">
+                    <div class="col-md-3">
+                        <label for="course-select" class="form-label">Course</label>
+                        <select id="course-select" class="form-select">
+                            <option value="">All Courses</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label for="batch-select" class="form-label">Batch</label>
+                        <select id="batch-select" class="form-select">
+                            <option value="">Select Batch</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label for="student-name" class="form-label">Student Name</label>
+                        <input type="text" id="student-name" class="form-control" placeholder="Enter name">
+                    </div>
+
+                    <div class="col-md-3 align-self-end">
+                        <button type="submit" class="btn btn-primary w-100">Filter Results</button>
+                    </div>
+                </form>
+
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Name</th>
+                                <th>Course</th>
+                                <th>Score</th>
+                                <th>Total</th>
+                                <th>Percentage</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="results-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- EDIT MODAL -->
+        <div class="modal fade" id="editModal" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+
+                    <div class="modal-header">
+                        <h5 class="modal-title">Edit Result</h5>
+                        <button class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+
+                    <div class="modal-body">
+                        <form id="edit-form">
+                            <input type="hidden" id="edit-id">
+
+                            <div class="mb-3">
+                                <label class="form-label">Student Name</label>
+                                <input type="text" id="edit-name" class="form-control" disabled>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Marks Obtained</label>
+                                <input type="number" id="edit-score" class="form-control">
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Total Marks</label>
+                                <input type="number" id="edit-total" class="form-control">
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Remarks</label>
+                                <textarea id="edit-remarks" class="form-control"></textarea>
+                            </div>
+
+                        </form>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button class="btn btn-primary" id="save-edit">Save</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="../js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="../js/mcq-result.js"></script>
+    <script src="../js/header.js"></script>
+</body>
+</html>
